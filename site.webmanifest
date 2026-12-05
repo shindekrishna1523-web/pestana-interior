@@ -1,9 +1,9 @@
 {
-  "name": "Pestana Interior Design",
-  "short_name": "Pestana",
+  "name": "Interiorbyvaisshanvikalyaankar",
+  "short_name": "Vaisshanvi K",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fbfaf7",
-  "theme_color": "#201f1c",
+  "background_color": "#14110f",
+  "theme_color": "#14110f",
   "icons": []
 }

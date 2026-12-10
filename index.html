@@ -122,14 +122,14 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .btn .arr{transition:transform .4s var(--ease)}.btn:hover .arr{transform:translateX(4px) rotate(-45deg)}
 .sig{font-family:var(--script);font-size:46px;color:var(--brass);line-height:1;margin-top:34px;opacity:.9}
 .hero-visual{position:relative;justify-self:end;width:min(440px,100%);margin-bottom:24px}
-.arch{position:relative;aspect-ratio:3/4.3;border-radius:999px 999px 14px 14px;overflow:hidden;background:#222;box-shadow:0 50px 120px rgba(0,0,0,.5)}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:28% 18%;display:block}
-.arch:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(20,17,15,.55))}
+.arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 14px 14px;overflow:hidden;background:#222;box-shadow:0 50px 120px rgba(0,0,0,.5)}
+.arch img{width:100%;height:100%;object-fit:contain!important;object-position:center center!important;display:block;background:#25282b}
+.arch:after{display:none}
 .arch-frame{position:absolute;inset:-16px;border:1px solid rgba(199,162,106,.35);border-radius:999px 999px 22px 22px;pointer-events:none}
-.arch .illo{position:absolute;inset:0;opacity:0;transition:opacity 1.2s var(--ease)}
+.arch .illo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;object-position:center!important;opacity:0;transition:opacity 1.2s var(--ease);background:#25282b}
 .arch .halftone{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity 1.2s var(--ease);pointer-events:none;
   background:radial-gradient(circle,rgba(20,17,15,.55) 1.1px,transparent 1.5px) 0 0/7px 7px;mix-blend-mode:multiply}
-.arch.illo-on .illo,.arch.illo-on .halftone{opacity:1}
+.arch.illo-on .illo{opacity:1}
 .doodles{position:absolute;inset:-40px -54px -30px -54px;width:calc(100% + 108px);height:calc(100% + 70px);z-index:0;pointer-events:none;overflow:visible}
 .doodles path{fill:none;stroke:var(--brass);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 2.4s var(--ease) .9s}
 .ready .doodles path{stroke-dashoffset:0}
@@ -155,13 +155,6 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .scroll-hint{display:flex;align-items:center;gap:12px}
 .scroll-hint i{width:1px;height:34px;background:linear-gradient(var(--brass),transparent);animation:drip 2s ease-in-out infinite;transform-origin:top}
 @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-
-/* marquee */
-.marquee{background:var(--clay);color:var(--bone);overflow:hidden;padding:22px 0;border-block:1px solid rgba(0,0,0,.08)}
-.marquee-track{display:flex;width:max-content;animation:mq 38s linear infinite}
-.marquee span{font-family:var(--serif);font-style:italic;font-size:clamp(30px,3.8vw,52px);font-weight:600;white-space:nowrap;padding-right:46px;display:flex;align-items:center;gap:46px}
-.marquee span:after{content:"✦";font-style:normal;font-size:.5em;color:var(--sand)}
-@keyframes mq{to{transform:translateX(-50%)}}
 
 /* section base */
 .sec{padding:clamp(90px,12vw,170px) 0;position:relative}
@@ -270,7 +263,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .svc p{font-size:16px;color:#2f2924}
 .svc .go{width:46px;height:46px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;justify-self:end;transition:transform .5s var(--ease)}
 .svc:hover .go{transform:rotate(-45deg);color:var(--brass)}
-.svc-float{position:fixed;z-index:60;left:0;top:0;width:280px;aspect-ratio:4/3;border-radius:8px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .35s,transform .45s var(--ease);box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.svc-float{position:fixed;z-index:60;left:50%;top:50%;right:auto;bottom:auto;width:170px;aspect-ratio:4/3;border-radius:7px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.96);transition:opacity .25s ease,transform .25s ease;box-shadow:0 14px 34px rgba(0,0,0,.22)}
 .svc-float.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .svc-float img{width:100%;height:100%;object-fit:cover}
 
@@ -297,6 +290,13 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .contact-photo .over .sig{color:var(--bone);margin:0;font-size:52px}
 .contact-photo .over small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--sand)}
 .form-box .h2{font-size:clamp(40px,5vw,76px)}
+.callback-heading{margin:0 0 8px}
+.callback-kicker{display:flex;align-items:center;gap:13px;margin-bottom:22px;color:var(--clay);font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
+.callback-kicker i{display:block;width:34px;height:1px;background:var(--clay)}
+.form-box .contact-title{font-size:clamp(48px,5.4vw,82px);font-weight:500;line-height:.98;letter-spacing:-.045em;margin:0;max-width:680px}.form-box .contact-title{opacity:1!important;visibility:visible!important;transform:none!important}
+.form-box .contact-title em{display:inline-block;color:var(--clay);font-style:italic;font-weight:600;margin-top:5px}
+@media(max-width:700px){.callback-kicker{margin-bottom:16px}.form-box .contact-title{font-size:clamp(43px,11vw,62px)}}
+
 .form{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:26px 24px}
 .field{position:relative}
 .field.full{grid-column:1/-1}
@@ -340,6 +340,11 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%)}
 .lb-prev{left:3vw}.lb-next{right:3vw}
 
+/* back-to-top icon above WhatsApp */
+.back-top{position:fixed;right:27px;bottom:94px;z-index:86;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 26px rgba(0,0,0,.2);transition:transform .3s var(--e),background .3s,color .3s}
+.back-top svg{width:21px;height:21px}
+.back-top:hover{transform:translateY(-4px);background:var(--clay);color:#fff}
+@media(max-width:700px){.back-top{right:18px;bottom:88px;width:44px;height:44px}}
 /* floating whatsapp */
 .wa{position:fixed;right:22px;bottom:22px;z-index:85;width:58px;height:58px;border-radius:50%;background:#1f9d5a;display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.28);transition:transform .4s var(--ease)}
 .wa:hover{transform:scale(1.08)}
@@ -416,7 +421,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
   .meta-row{display:grid;grid-template-columns:1fr 1fr}.meta{border-right:0;margin-right:0;padding:16px 10px 12px 0;border-bottom:1px solid var(--lineD)}
   .sec-head{display:block}.sec-head .lead{margin-top:20px}
   .principles{grid-template-columns:1fr}.principle{padding:20px 0;border-bottom:1px solid var(--line)}
-  .portrait-tag{display:none}.portrait-name{left:12px}
+  .portrait-tag{display:none}.portrait-name{left:50%!important;right:auto!important;bottom:-22px!important;transform:translateX(-50%)!important;width:min(92%,420px)!important;padding:16px 18px!important}.portrait-name small{font-size:10px!important}.portrait-name b{font-size:clamp(22px,6vw,27px)!important}
   .meta{padding-right:22px;margin-right:22px}.meta b{font-size:22px}
   .panel-no{font-size:64px}.panel-side h3{font-size:34px}
   .studio-grid{grid-template-columns:1fr}.studio-card .ph,.studio-card:nth-child(2) .ph,.studio-card:nth-child(3) .ph{aspect-ratio:4/5}
@@ -508,7 +513,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 /* planner */
 .planner{background:var(--sand)}
 .plan-box{background:var(--bone);border-radius:18px;box-shadow:0 40px 90px rgba(20,17,15,.12);overflow:hidden;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-.plan-side{background:var(--ink);color:var(--bone);padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;position:relative;overflow:hidden}
+.plan-side{background:var(--ink);color:var(--bone);padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(30px,5vh,52px);position:relative;overflow:hidden}
 .plan-side h3{font-family:var(--serif);font-weight:500;font-size:clamp(34px,3.6vw,50px);line-height:1}
 .plan-side h3 em{color:var(--brass);font-weight:600}
 .plan-side p{color:rgba(242,236,227,.85);margin-top:14px;font-size:16px}
@@ -540,13 +545,13 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .summary div{display:grid;grid-template-columns:110px 1fr;gap:12px;font-size:15.5px}
 .summary dt{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);padding-top:3px}
 .summary dd{font-weight:600}
-.plan-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:30px}
+.plan-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:30px}.plan-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px}.plan-other{border:1px solid rgba(20,17,15,.28);border-radius:40px;padding:12px 20px;min-height:46px;font-weight:700;font-size:14px;transition:.25s}.plan-other:hover,.plan-other.on{background:var(--ink);color:var(--bone);border-color:var(--ink)}
 .plan-nav .back{font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#4a433d;min-height:44px}
 .plan-nav .back[hidden]{visibility:hidden;display:block}
 .plan-msg{font-size:14px;color:var(--clay);font-weight:600;min-height:20px;margin-top:12px}
 /* mobile bar */
 .mbar{display:none}
-@media (max-width:900px){.plan-box{grid-template-columns:1fr}.plan-side{gap:20px}.plan-steps{grid-template-columns:repeat(4,1fr);gap:6px}.plan-steps li span{display:none}.plan-main{min-height:0}}
+@media (max-width:900px){.plan-box{grid-template-columns:1fr}.plan-side{justify-content:flex-start;gap:24px}.plan-steps{grid-template-columns:repeat(4,1fr);gap:6px}.plan-steps li span{display:none}.plan-main{min-height:0}}
 @media (max-width:640px){
   .moods{grid-template-columns:1fr 1fr;gap:10px}.mood span{font-size:16px;padding:22px 10px 8px}
   .summary div{grid-template-columns:1fr;gap:2px}
@@ -618,6 +623,357 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
   }
 }
 
+
+/* Instagram brand link */
+.instagram-brand{color:inherit;text-decoration:none}
+.instagram-brand:hover{color:var(--brass)}
+
+
+/* Clean portrait treatment: no dotted overlay, frame, doodles or floating cards.
+   Photo and Art Style controls remain available. */
+.hero-visual .doodles,
+.hero-visual .arch-frame,
+.hero-visual .arch .halftone,
+.hero-visual .hello,
+.hero-visual .float-card{display:none!important}
+.hero-visual .arch{aspect-ratio:3/4!important;background:#25282b;box-shadow:none!important;border:1px solid rgba(199,162,106,.45)!important;border-radius:8px!important;overflow:hidden!important}
+.hero-visual .arch img,
+.hero-visual .arch .illo{object-fit:contain!important;object-position:center!important;background:#25282b;border-radius:0!important}
+
+
+/* Navigation labels: natural capitalization and clear hover feedback */
+.menu{ text-transform:none!important; letter-spacing:.035em!important; font-size:14.5px!important; gap:26px!important; }
+.menu a{
+  display:inline-block;
+  transform:translateY(0) scale(1); font-size:14.5px;
+  transform-origin:center;
+  color:var(--bone);
+  transition:color .22s ease,transform .22s ease,opacity .22s ease;
+}
+.menu a:hover,.menu a:focus-visible{
+  color:var(--brass)!important;
+  opacity:1!important;
+  transform:translateY(-1px) scale(1.07);
+}
+.drawer a{transition:color .22s ease,transform .22s ease}
+.drawer a:hover,.drawer a:focus-visible{color:var(--brass);transform:translateX(4px)}
+
+
+@media (min-width:641px) and (max-width:1100px){
+  .menu{font-size:13.5px!important;gap:16px!important}
+  .menu a{font-size:13.5px}
+}
+
+
+/* About portrait name tag: stronger contrast and typography */
+.portrait-name{
+  left:50%!important;
+  right:auto!important;
+  bottom:-26px!important;
+  transform:translateX(-50%)!important;
+  width:min(92%,520px)!important;
+  box-sizing:border-box!important;
+  padding:20px 24px!important;
+  background:#f4ece2!important;
+  color:#211914!important;
+  border:1.5px solid rgba(130,88,53,.55)!important;
+  border-radius:6px!important;
+  box-shadow:0 12px 28px rgba(48,36,25,.14)!important;
+  text-align:center!important;
+}
+.portrait-name small{
+  display:block!important;
+  margin:0 0 9px!important;
+  color:#795033!important;
+  font-family:var(--sans)!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  letter-spacing:.22em!important;
+  line-height:1.35!important;
+  text-transform:uppercase!important;
+  opacity:1!important;
+}
+.portrait-name b{
+  display:block!important;
+  color:#17120f!important;
+  font-family:var(--serif)!important;
+  font-size:clamp(24px,2.7vw,32px)!important;
+  font-weight:700!important;
+  line-height:1.18!important;
+  opacity:1!important;
+  white-space:normal!important;
+}
+
+.principle b{
+  display:inline-block;
+  font-size:26px!important;
+  line-height:1.1!important;
+  font-style:normal!important;
+  font-weight:600!important;
+  color:var(--clay)!important;
+  margin-bottom:4px!important;
+}
+
+
+/* Studio process cards: consistent alignment and stronger step hierarchy */
+.studio-grid{
+  align-items:start;
+  gap:clamp(22px,3vw,42px);
+}
+.studio-card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.studio-card .ph{
+  width:100%;
+  margin:0;
+}
+.studio-card .cap{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  align-items:flex-start!important;
+  gap:7px!important;
+  width:100%;
+  min-height:92px;
+  box-sizing:border-box;
+  margin-top:18px!important;
+  padding-top:14px!important;
+  border-top:1px solid var(--line);
+}
+.studio-card .cap small{
+  order:0!important;
+  display:block;
+  font-size:15px!important;
+  line-height:1.2!important;
+  font-weight:800!important;
+  letter-spacing:.12em!important;
+  color:var(--clay)!important;
+  text-transform:uppercase;
+}
+.studio-card .cap b{
+  display:block;
+  font-size:clamp(29px,2.5vw,36px)!important;
+  line-height:1.12!important;
+  font-weight:650!important;
+  margin:0!important;
+}
+.studio-card p{
+  font-size:17px!important;
+  line-height:1.55!important;
+  margin:4px 0 0!important;
+  max-width:38ch;
+}
+@media(max-width:640px){
+  .studio-card .cap{min-height:0;gap:6px!important;margin-top:14px!important}
+  .studio-card .cap small{font-size:13px!important}
+  .studio-card .cap b{font-size:29px!important}
+  .studio-card p{font-size:16px!important}
+}
+
+
+/* Studio cards: equal image heights and aligned text baselines */
+.studio-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch!important;
+  gap:clamp(22px,3vw,42px);
+}
+.studio-card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  min-width:0;
+  height:100%;
+}
+.studio-card .ph,
+.studio-card:nth-child(2) .ph,
+.studio-card:nth-child(3) .ph{
+  width:100%!important;
+  aspect-ratio:3/4!important;
+  height:auto!important;
+  flex:none!important;
+  overflow:hidden;
+}
+.studio-card .cap{
+  min-height:94px!important;
+  margin-top:16px!important;
+  padding-top:13px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  gap:7px!important;
+}
+.studio-card .cap small{font-size:15px!important;font-weight:800!important}
+.studio-card .cap b{font-size:clamp(28px,2.4vw,34px)!important;line-height:1.12!important}
+.studio-card p{min-height:3.2em; margin-top:5px!important}
+@media(max-width:900px){
+  .studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .studio-card:nth-child(3){grid-column:auto!important}
+}
+@media(max-width:640px){
+  .studio-grid{grid-template-columns:1fr}
+  .studio-card .ph,.studio-card:nth-child(2) .ph,.studio-card:nth-child(3) .ph{aspect-ratio:4/5!important}
+  .studio-card .cap{min-height:0!important}
+  .studio-card p{min-height:0}
+}
+
+
+@media(max-width:640px){
+  .svc-float{display:none!important}
+}
+
+
+/* Process timeline: lift and highlight the step under the pointer */
+.steps{align-items:start}
+.step{
+  z-index:1;
+  padding:0 18px 18px 0;
+  border-radius:8px;
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity .28s ease,transform .32s ease,filter .28s ease,background .28s ease;
+  will-change:transform,opacity;
+}
+.steps:hover .step:not(:hover){
+  opacity:.28;
+  filter:saturate(.45);
+}
+.step:hover,
+.step:focus-within{
+  opacity:1!important;
+  filter:none!important;
+  transform:translateY(-16px);
+  z-index:3;
+}
+.step:hover h4,
+.step:focus-within h4{color:var(--brass);transition:color .25s ease}
+.step:hover p,
+.step:focus-within p{color:var(--bone)}
+.step .dot{transition:background .28s ease,color .28s ease,transform .28s ease}
+.step:hover .dot,
+.step:focus-within .dot{background:var(--brass);color:var(--ink);transform:scale(1.08)}
+@media(max-width:640px){
+  .steps:hover .step:not(:hover){opacity:1;filter:none}
+  .step:hover,.step:focus-within{transform:translateY(-5px)}
+}
+
+
+/* Planner intro sits directly below the heading */
+.planner .sec-head{align-items:flex-start}
+.planner .planner-intro{
+  margin:22px 0 0!important;
+  max-width:560px;
+  color:var(--ink)!important;
+  font-size:18px!important;
+  line-height:1.55!important;
+  text-align:left!important;
+}
+@media(max-width:640px){
+  .planner .planner-intro{margin-top:16px!important;font-size:16px!important}
+}
+
+
+
+
+
+/* Requested refinements */
+.callback-link{display:inline-block;margin:8px 0 18px;color:var(--clay);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:color .25s,transform .25s}
+.callback-link:hover{color:var(--brass);transform:translateX(4px)}
+.wordmark{font-size:clamp(28px,4.8vw,72px);transition:color .35s,transform .35s}
+.wordmark:hover{color:var(--bone);transform:scale(1.025)}
+
+a:hover,button:hover{transition:color .25s,background-color .25s,border-color .25s,transform .25s}
+.form-note:empty{display:none}
+@media(max-width:560px){.wa{right:18px;bottom:18px}}
+
+
+/* Planner controls: aligned Back / Skip / Next row */
+.plan-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.plan-nav>.back{justify-self:start}
+.plan-nav>.plan-skip{justify-self:center}
+.plan-nav>.plan-actions{justify-self:end}
+.plan-skip{border:1px solid rgba(20,17,15,.28);border-radius:40px;padding:12px 24px;min-height:46px;font-weight:700;font-size:14px;transition:.25s}
+.plan-skip:hover{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.plan-skip[hidden]{display:none!important}
+.plan-actions{min-width:0}
+@media(max-width:640px){.plan-nav{grid-template-columns:1fr auto 1fr;gap:6px}.plan-skip{padding:10px 16px;min-height:44px}.plan-nav .back{font-size:12px}.plan-actions .btn{padding-left:18px;padding-right:18px}}
+
+
+/* HERO PORTRAIT — match the warm, softly blended third reference */
+.hero-visual .arch{
+  position:relative!important;
+  width:min(440px,100%)!important;
+  aspect-ratio:3/4!important;
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  isolation:isolate;
+}
+/* Warm ambient light behind the subject: no card, panel or frame */
+.hero-visual .arch::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:-1!important;
+  inset:4% -17% 5% -17%!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:
+    radial-gradient(ellipse 54% 49% at 53% 35%,
+      rgba(145,91,55,.43) 0%,
+      rgba(105,65,43,.30) 38%,
+      rgba(67,43,32,.16) 61%,
+      rgba(20,17,15,0) 100%)!important;
+  filter:blur(27px)!important;
+  pointer-events:none!important;
+}
+.hero-visual .arch::after,
+.hero-visual .arch-frame{display:none!important;content:none!important}
+.hero-visual .arch img,
+.hero-visual .arch .illo{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  /* Subject remains crisp above, then gently dissolves into the page at the bottom */
+  -webkit-mask-image:linear-gradient(to bottom,
+    #000 0%,#000 70%,rgba(0,0,0,.94) 79%,
+    rgba(0,0,0,.68) 88%,rgba(0,0,0,.24) 96%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,
+    #000 0%,#000 70%,rgba(0,0,0,.94) 79%,
+    rgba(0,0,0,.68) 88%,rgba(0,0,0,.24) 96%,transparent 100%)!important;
+  transition:opacity 1.1s cubic-bezier(.16,1,.3,1)!important;
+}
+.hero-visual .arch #heroImg{opacity:1}
+.hero-visual .arch .illo{opacity:0}
+.hero-visual .arch.illo-on .illo{opacity:1}
+.hero-visual .arch.illo-on #heroImg{opacity:0}
+.hero-visual .mode{
+  border:1px solid rgba(199,162,106,.34)!important;
+  box-shadow:none!important;
+}
+@media(max-width:760px){
+  .hero-visual .arch{width:min(100%,390px)!important;margin:0 auto 22px!important}
+  .hero-visual .arch::before{
+    inset:2% -12% 4% -12%!important;
+    filter:blur(22px)!important;
+  }
+}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2314110f'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23c7a26a'%3EVk%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Interiorbyvaisshanvikalyaankar", "description": "Interior design studio of Vaisshanvi Kalyaankar \u2014 residential interiors, 3D visualisation, modular kitchens, wardrobes and turnkey execution.", "founder": {"@type": "Person", "name": "Vaisshanvi Kalyaankar", "jobTitle": "Interior Designer"}, "telephone": "+919673988055", "image": "assets/owner/hero-portrait.webp"}</script>
@@ -640,7 +996,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 <!-- NAV -->
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a href="#top" class="brand" aria-label="Interiorbyvaisshanvikalyaankar home">
+    <a href="https://www.instagram.com/interiorbyvaisshnavi/" class="brand" target="_blank" rel="noopener noreferrer" aria-label="Interiorbyvaisshanvikalyaankar Instagram">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 150 150"><defs><path id="circ" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs>
           <text><textPath href="#circ">Interiorbyvaisshanvikalyaankar ✦ Interior studio ✦</textPath></text></svg>
@@ -649,7 +1005,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
       <span><small>Interior by</small><b>Vaisshanvi Kalyaankar</b></span>
     </a>
     <nav class="menu">
-      <a href="#designer">The Designer</a>
+      <a href="#designer">About</a>
       <a href="#project">Project</a>
       <a href="#gallery">Gallery</a>
       <a href="#services">Services</a>
@@ -661,7 +1017,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
   </div>
 </header>
 <div class="drawer" id="drawer">
-  <a href="#designer"><i>01</i>The Designer</a>
+  <a href="#designer"><i>01</i>About</a>
   <a href="#project"><i>02</i>Project</a>
   <a href="#gallery"><i>03</i>Gallery</a>
   <a href="#services"><i>04</i>Services</a>
@@ -680,7 +1036,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
       <span class="line"><span>Kalyaankar</span></span>
     </h1>
     <div class="hero-visual h-visual">
-      <svg class="doodles" viewBox="0 0 400 560" aria-hidden="true">
+      <svg class="doodles" viewBox="0 0 400 560" aria-hidden="true" hidden>
         <!-- pendant lamp -->
         <g class="dd"><path d="M330 0 V58"/><path d="M304 92 Q330 50 356 92 Z"/><path d="M322 100 Q330 112 338 100"/></g>
         <!-- plant -->
@@ -690,36 +1046,27 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
         <!-- arrow note -->
         <g class="dd"><path d="M392 430 C 380 470 350 492 318 498"/><path d="M330 488 l-12 10 15 4"/></g>
       </svg>
-      <div class="arch-frame"></div>
+
       <div class="arch" id="arch">
-        <img id="heroImg" src="assets/owner/hero-portrait.webp" alt="Interior designer Vaisshanvi Kalyaankar">
-        <img id="heroIllo" class="illo" src="assets/owner/hero-illustrated.webp" alt="" aria-hidden="true">
-        <span class="halftone"></span>
+        <img id="heroImg" src="assets/owner/hero-portrait-transparent.png" alt="Interior designer Vaisshanvi Kalyaankar">
+        <img id="heroIllo" class="illo" src="assets/owner/hero-illustrated-transparent.png" alt="" aria-hidden="true">
+
       </div>
-      <div class="hello">Hi, I'm <b>Vaisshanvi!</b><i></i></div>
+
       <div class="mode" role="group" aria-label="Portrait style">
         <button class="on" data-mode="photo">Photo</button><button data-mode="illo">Art style</button>
       </div>
-      <a href="#project" class="float-card">
-        <img src="assets/rooms/living_room_2.webp" alt="">
-        <span><small>Signature project</small><strong>Luxurious 3BHK<br>Residence</strong></span>
-      </a>
+
     </div>
-    <p class="hero-sub h-sub">Beautiful and practical home interiors. At <b>Interiorbyvaisshanvikalyaankar</b>, Vaisshanvi designs your home and takes care of the work — from the first plan to the final finishing.</p>
+    <p class="hero-sub h-sub">Beautiful and practical home interiors. At <a class="instagram-brand" href="https://www.instagram.com/interiorbyvaisshnavi/" target="_blank" rel="noopener noreferrer"><b>Interiorbyvaisshanvikalyaankar</b></a>, Vaisshanvi designs your home and takes care of the work — from the first plan to the final finishing.</p>
     <div class="hero-actions h-act">
       <a href="#project" class="btn btn-fill" data-cursor="VIEW">See the work <span class="arr">→</span></a>
       <a href="#contact" class="btn btn-line">Talk to Vaisshanvi</a>
     </div>
     <div class="sig h-sig">Vaisshanvi Kalyaankar</div>
   </div>
-  <div class="hero-foot"><div class="wrap"><span>Home interiors · 3D design · Complete work</span><span class="scroll-hint">Scroll <i></i></span></div></div>
+  
 </section>
-
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq">
-  <span>Entrance</span><span>Lobby</span><span>Living Room</span><span>Kitchen</span><span>Master Bedroom</span><span>Parents' Room</span><span>Office Room</span><span>Terrace</span>
-</div></div>
-
 <!-- DESIGNER -->
 <section class="sec" id="designer">
   <div class="wrap designer-grid">
@@ -729,16 +1076,16 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
       <div class="portrait-name"><small>Meet the designer</small><b>Vaisshanvi Kalyaankar</b></div>
     </div>
     <div class="designer-copy">
-      <div class="kicker reveal">The Designer</div>
+      <div class="kicker reveal">About</div>
       <h2 class="big-quote split reveal">“Your home should feel like <em>you</em> — comfortable, beautiful and easy to live in.”</h2>
       <p class="reveal d2">I'm Vaisshanvi Kalyaankar, founder of <b>Interiorbyvaisshanvikalyaankar</b>. First I understand your family and your daily routine. Then I plan the layout, colours, materials and furniture to suit you.</p>
       <p class="reveal d2">You talk to me directly at every step — from the first design to the day your home is ready.</p>
       <div class="principles reveal d3">
-        <div class="principle"><b>i.</b><h4>Made for you</h4><p>Every room planned around how your family lives.</p></div>
-        <div class="principle"><b>ii.</b><h4>See it in 3D</h4><p>See your room in 3D before any work starts.</p></div>
-        <div class="principle"><b>iii.</b><h4>I visit the site</h4><p>I check the work myself until it is complete.</p></div>
+        <div class="principle"><b>1</b><h4>Made for you</h4><p>Every room planned around how your family lives.</p></div>
+        <div class="principle"><b>2</b><h4>See it in 3D</h4><p>See your room in 3D before any work starts.</p></div>
+        <div class="principle"><b>3</b><h4>I visit the site</h4><p>I check the work myself until it is complete.</p></div>
       </div>
-      <div class="sig reveal d3">Vaisshanvi</div>
+      
     </div>
   </div>
 </section>
@@ -754,10 +1101,10 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
       <p class="lead reveal d2">A complete 3BHK home, designed room by room. 8 spaces in one warm, matching colour theme. <span class="viz-note">3D design views</span></p>
     </div>
     <div class="meta-row reveal d2">
-      <div class="meta"><small>Style</small><b>Warm &amp; modern</b></div>
-      <div class="meta"><small>Home</small><b>3BHK</b></div>
-      <div class="meta"><small>Spaces</small><b>8 rooms</b></div>
-      <div class="meta"><small>Work</small><b>Full home interior</b></div>
+      <div class="meta"><small>Style</small><b>Warm &amp; Modern</b></div>
+      <div class="meta"><small>Home</small><b>3 BHK</b></div>
+      <div class="meta"><small>Spaces</small><b>8 Rooms</b></div>
+      <div class="meta"><small>Work</small><b>Full Home Interior</b></div>
     </div>
   </div>
   <div class="hs" id="hs">
@@ -795,11 +1142,11 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
     </div>
     <div class="studio-grid">
       <div class="studio-card reveal"><div class="ph clip"><img src="assets/owner/studio-plans.webp" alt="Vaisshanvi reviewing floor plans in the studio" loading="lazy"></div>
-        <div class="cap"><b>Planning</b><small>Step 1</small></div><p>Floor plans, layouts and materials are finalised before work starts.</p></div>
+        <div class="cap"><small>Step 1</small><b>Planning</b></div><p>Floor plans, layouts and materials are finalised before work starts.</p></div>
       <div class="studio-card reveal d1"><div class="ph clip"><img src="assets/owner/on-site.webp" alt="Vaisshanvi on site in a kitchen under execution" loading="lazy" style="object-position:50% 40%"></div>
-        <div class="cap"><b>At the site</b><small>Step 2</small></div><p>Regular site visits to check quality, fittings and progress.</p></div>
+        <div class="cap"><small>Step 2</small><b>At the site</b></div><p>Regular site visits to check quality, fittings and progress.</p></div>
       <div class="studio-card reveal d2"><div class="ph clip"><img src="assets/owner/handover-living.webp" alt="Vaisshanvi in a finished living room" loading="lazy" style="object-position:40% 55%"></div>
-        <div class="cap"><b>Ready home</b><small>Step 3</small></div><p>Finished, decorated and ready for you to move in.</p></div>
+        <div class="cap"><small>Step 3</small><b>Ready home</b></div><p>Finished, decorated and ready for you to move in.</p></div>
     </div>
   </div>
 </section>
@@ -812,7 +1159,6 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
         <div class="kicker reveal" style="color:var(--clay)">Services</div>
         <h2 class="h2 split reveal" style="margin-top:22px">Our<br><em>services.</em></h2>
       </div>
-      <p class="lead reveal d2">Choose the full home or only the rooms you need.</p>
     </div>
     <div class="svc-list" id="svcList">
       <div class="svc reveal" data-img="assets/rooms/lobby_space_1.webp"><span class="no">01</span><h3>Space planning</h3><p>Smart layouts and furniture plans that use every inch of space.</p><span class="go">↗</span></div>
@@ -835,7 +1181,6 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
         <div class="kicker reveal">Process</div>
         <h2 class="h2 split reveal" style="margin-top:22px">Five steps to<br><em>your home.</em></h2>
       </div>
-      <p class="lead reveal d2">Simple steps, so you always know what happens next.</p>
     </div>
     <div class="steps">
       <div class="step reveal"><div class="dot">1</div><h4>First meeting</h4><p>We talk about your family, your needs and your budget.</p></div>
@@ -854,23 +1199,22 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
       <div>
         <div class="kicker reveal" style="color:var(--clay)">Plan your home</div>
         <h2 class="h2 split reveal" style="margin-top:22px">Plan your home in <em>1 minute.</em></h2>
+        <p class="lead reveal d2 planner-intro">Answer 4 simple questions and send your details to Vaisshanvi.</p>
       </div>
-      <p class="lead reveal d2">Answer 4 simple questions and send your details to Vaisshanvi on WhatsApp.</p>
     </div>
     <div class="plan-box reveal d1">
       <aside class="plan-side">
-        <div><h3>Your home <em>details</em></h3><p>Just tap your choices. Vaisshanvi will reply with ideas for your home.</p></div>
+        <div><h3>Your home <em>details</em></h3></div>
         <ol class="plan-steps" id="pSteps">
           <li class="on"><b>1</b><span>Spaces</span></li><li><b>2</b><span>Style</span></li><li><b>3</b><span>Timeline</span></li><li><b>4</b><span>Send</span></li>
         </ol>
-        <div class="sig" style="margin:0;font-size:40px">Vaisshanvi</div>
       </aside>
       <div class="plan-main">
         <div class="plan-bar"><span id="pBar"></span></div>
         <div class="pstep on" data-s="0">
           <h4>Which rooms do you want designed?</h4><p class="hint">You can pick more than one.</p>
           <div class="opts" data-key="spaces" data-multi="1">
-            <button class="opt">Full home</button><button class="opt">Entrance &amp; lobby</button><button class="opt">Living room</button><button class="opt">Kitchen</button><button class="opt">Master bedroom</button><button class="opt">Parents' / kids' room</button><button class="opt">Home office</button><button class="opt">Terrace</button>
+            <button class="opt">Full home</button><button class="opt">Entrance &amp; lobby</button><button class="opt">Living room</button><button class="opt">Kitchen</button><button class="opt">Master bedroom</button><button class="opt">Parents' / kids' room</button><button class="opt">Home office</button><button class="opt">Terrace</button><button class="opt">Others</button>
           </div>
         </div>
         <div class="pstep" data-s="1">
@@ -885,22 +1229,25 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
         <div class="pstep" data-s="2">
           <h4>When would you like to start?</h4><p class="hint">This helps us plan your project.</p>
           <div class="opts" data-key="when">
-            <button class="opt">Right away</button><button class="opt">Within 1–3 months</button><button class="opt">3–6 months</button><button class="opt">Just exploring</button>
+            <button class="opt">Start Now</button><button class="opt">Within 1–3 months</button><button class="opt">3–6 months</button><button class="opt">Request a callback</button>
           </div>
           <h4 style="font-size:24px;margin-top:30px">Home type</h4>
           <div class="opts" data-key="home" style="margin-top:12px">
-            <button class="opt">1BHK</button><button class="opt">2BHK</button><button class="opt">3BHK</button><button class="opt">4BHK / Villa</button><button class="opt">Office</button>
+            <button class="opt">1BHK</button><button class="opt">2BHK</button><button class="opt">3BHK</button><button class="opt">4BHK / Villa</button><button class="opt">Office</button><button class="opt">Others</button>
           </div>
         </div>
         <div class="pstep" data-s="3">
-          <h4>Your details are ready.</h4><p class="hint">Check them and tap send — WhatsApp will open with everything filled in.</p>
+          <h4>Your details are ready.</h4>
           <dl class="summary" id="pSum"></dl>
         </div>
         <p class="plan-msg" id="pMsg"></p>
         <div class="plan-nav">
           <button class="back" id="pBack" hidden>← Back</button>
-          <button class="btn btn-dark" id="pNext">Next <span class="arr">→</span></button>
-          <a class="btn btn-fill" id="pSend" href="#" target="_blank" rel="noopener" style="display:none">Send on WhatsApp <span class="arr">→</span></a>
+          <button class="plan-skip" id="pSkip" type="button" hidden>Skip</button>
+          <div class="plan-actions">
+            <button class="btn btn-dark" id="pNext">Next <span class="arr">→</span></button>
+            <a class="btn btn-fill" id="pSend" href="#" target="_blank" rel="noopener" style="display:none">Send <span class="arr">→</span></a>
+          </div>
         </div>
       </div>
     </div>
@@ -915,22 +1262,22 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
       <div class="over"><small>Your designer</small><div class="sig">Vaisshanvi Kalyaankar</div></div>
     </div>
     <div class="form-box">
-      <div class="kicker reveal" style="color:var(--clay)">Start a project</div>
-      <h2 class="h2 split reveal" style="margin-top:22px">Let's design your<br><em>dream home.</em></h2>
+      <div class="callback-heading reveal">
+        <span class="callback-kicker"><i></i> LET’S CONNECT</span>
+        <h2 class="h2 contact-title">Request a<br><em>Callback.</em></h2>
+      </div>
       <form class="form reveal d2" id="form" novalidate>
         <div class="field"><input id="fName" placeholder=" " required><label for="fName">Your name</label></div>
         <div class="field"><input id="fPhone" type="tel" inputmode="tel" placeholder=" " required><label for="fPhone">Phone number</label></div>
         <div class="field"><input id="fCity" placeholder=" "><label for="fCity">City / location</label></div>
-        <div class="field sel"><span class="sel-label">Home type</span><select id="fType" aria-label="Home type"><option>1BHK</option><option>2BHK</option><option selected>3BHK</option><option>4BHK / Villa</option><option>Single room</option><option>Office</option></select></div>
-        <div class="field full"><textarea id="fMsg" placeholder=" " required></textarea><label for="fMsg">Tell me about your space</label></div>
+
         <div class="form-actions">
-          <button type="submit" class="btn btn-dark">Send on WhatsApp <span class="arr">→</span></button>
-          <span class="form-note" id="formNote">Opens WhatsApp with your details filled in.</span>
+          <button type="submit" class="btn btn-dark">Send <span class="arr">→</span></button>
+          <span class="form-note" id="formNote" aria-live="polite"></span>
         </div>
       </form>
       <div class="direct reveal d3">
         <a href="#" class="js-tel"><small>Call</small><b class="js-phone-text">+91 96739 88055</b></a>
-        <a href="#" class="js-wa" target="_blank" rel="noopener"><small>WhatsApp</small><b>Message directly →</b></a>
       </div>
     </div>
   </div>
@@ -947,11 +1294,11 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
   <div class="wordmark">interiorby<i>vaisshanvi</i>kalyaankar</div>
   <div class="wrap foot-bot">
     <span>© <span id="yr"></span> Interiorbyvaisshanvikalyaankar</span>
-    <span>Interior design by Vaisshanvi Kalyaankar</span>
-    <a href="#top">Back to top ↑</a>
   </div>
 </footer>
-
+<a class="back-top" href="#top" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
 <a class="wa js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Vaisshanvi Kalyaankar">
   <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.6-1.5-3.5-1.5-5.4 0-5.8 4.8-10.5 10.6-10.5s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
 </a>
@@ -997,9 +1344,6 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   let done=false;function finish(){if(done)return;done=true;setTimeout(()=>{L.classList.add('done');document.body.classList.add('ready')},250)}
   setTimeout(finish,2600);
 })();
-
-/* marquee duplicate */
-const mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;
 
 /* nav */
 const nav=document.getElementById('nav'),drawer=document.getElementById('drawer'),burger=document.getElementById('burger');
@@ -1069,13 +1413,39 @@ function onHs(){
   lbl.textContent=`${String(Math.min(ROOMS.length,Math.floor(p*ROOMS.length*.999)+1)).padStart(2,'0')} / ${String(ROOMS.length).padStart(2,'0')} — ${ROOMS[Math.min(ROOMS.length-1,Math.floor(p*ROOMS.length*.999))].name}`;
 }
 
-/* portrait: photo <-> illustrated */
+/* portrait: automatic photo <-> art-style slideshow */
 (function(){
-  const arch=document.getElementById('arch'),btns=[...document.querySelectorAll('.mode button')];let auto=true,illo=false;
-  const set=v=>{illo=v;arch.classList.toggle('illo-on',v);btns.forEach(b=>b.classList.toggle('on',(b.dataset.mode==='illo')===v))};
-  btns.forEach(b=>b.onclick=()=>{auto=false;set(b.dataset.mode==='illo')});
-  arch.addEventListener('click',()=>{auto=false;set(!illo)});
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(auto)set(!illo)},4200);
+  const arch=document.getElementById('arch');
+  const btns=[...document.querySelectorAll('.mode button')];
+  if(!arch || btns.length < 2) return;
+
+  let illo=false;
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const set=v=>{
+    illo=v;
+    arch.classList.toggle('illo-on',illo);
+    btns.forEach(b=>{
+      const active=(b.dataset.mode==='illo')===illo;
+      b.classList.toggle('on',active);
+      b.setAttribute('aria-pressed',String(active));
+    });
+  };
+
+  /* Manual selection changes the current slide; automatic rotation continues. */
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.mode==='illo')));
+  arch.addEventListener('click',()=>set(!illo));
+
+  if(!reducedMotion){
+    let timer=setInterval(()=>set(!illo),4200);
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden){
+        clearInterval(timer);
+      }else{
+        clearInterval(timer);
+        timer=setInterval(()=>set(!illo),4200);
+      }
+    });
+  }
 })();
 
 /* scroll effects */
@@ -1103,7 +1473,7 @@ document.querySelectorAll('.split').forEach(splitEl);
 /* planner */
 (function(){
   const steps=[...document.querySelectorAll('.pstep')],lis=[...document.querySelectorAll('#pSteps li')];
-  const bar=document.getElementById('pBar'),next=document.getElementById('pNext'),back=document.getElementById('pBack'),send=document.getElementById('pSend'),msg=document.getElementById('pMsg'),sum=document.getElementById('pSum');
+  const bar=document.getElementById('pBar'),next=document.getElementById('pNext'),back=document.getElementById('pBack'),send=document.getElementById('pSend'),skip=document.getElementById('pSkip'),msg=document.getElementById('pMsg'),sum=document.getElementById('pSum');
   const st={spaces:[],style:'',when:'',home:''};let cur=0;
   document.querySelectorAll('[data-key]').forEach(g=>{
     const key=g.dataset.key,multi=g.dataset.multi;
@@ -1124,17 +1494,16 @@ document.querySelectorAll('.split').forEach(splitEl);
     steps.forEach((x,i)=>x.classList.toggle('on',i===cur));
     lis.forEach((l,i)=>{l.classList.toggle('on',i===cur);l.classList.toggle('done',i<cur)});
     bar.style.width=((cur+1)/steps.length*100)+'%';
-    back.hidden=cur===0;next.style.display=cur===steps.length-1?'none':'';send.style.display=cur===steps.length-1?'':'none';
+    back.hidden=cur===0;next.style.display=cur===steps.length-1?'none':'';send.style.display=cur===steps.length-1?'':'none';skip.hidden=cur!==1;
     if(cur===steps.length-1){
       const rows=[['Spaces',st.spaces.join(', ')],['Style',st.style],['Start',st.when],['Home',st.home]];
       sum.innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('');
       const text=['Hello Vaisshanvi, here is my design brief:','','Spaces: '+st.spaces.join(', '),'Style: '+st.style,'Start: '+st.when,'Home: '+st.home].join('\n');
       send.href=waLink(text);
-      const m=document.getElementById('fMsg');if(m&&!m.value)m.value=`Spaces: ${st.spaces.join(', ')} | Style: ${st.style} | Start: ${st.when}`;
-      const t=document.getElementById('fType');if(t)[...t.options].forEach(o=>{if(o.text===st.home)t.value=o.value});
     }
   }
   function go(d){if(d>0){const e=valid();if(e){msg.textContent=e;return}}msg.textContent='';cur=Math.max(0,Math.min(steps.length-1,cur+d));show()}
+  skip.onclick=()=>{st.style='Skip';document.querySelectorAll('[data-key="style"] .moo').forEach(b=>b.classList.remove('on'));msg.textContent='';go(1)};
   next.onclick=()=>go(1);back.onclick=()=>go(-1);show();
 })();
 
@@ -1169,7 +1538,6 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   document.querySelectorAll('.svc').forEach(s=>{
     s.addEventListener('mouseenter',()=>{sfi.src=s.dataset.img;sf.classList.add('show')});
     s.addEventListener('mouseleave',()=>sf.classList.remove('show'));
-    s.addEventListener('mousemove',e=>{sf.style.left=(e.clientX+170)+'px';sf.style.top=e.clientY+'px'});
   });
 }
 
@@ -1177,8 +1545,12 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
 document.getElementById('form').addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
-  if(!v('fName')||!v('fPhone')||!v('fMsg')){document.getElementById('formNote').textContent='Please add your name, phone and a short note.';document.getElementById('formNote').style.color='var(--clay)';return}
-  const text=[`Hello Vaisshanvi, I'd like to discuss an interior project.`,'',`Name: ${v('fName')}`,`Phone: ${v('fPhone')}`,v('fCity')?`City: ${v('fCity')}`:'',`Home: ${v('fType')}`,`About the space: ${v('fMsg')}`].filter(Boolean).join('\n');
+  if(!v('fName')||!v('fPhone')){
+    document.getElementById('formNote').textContent='Please add your name and phone number.';
+    document.getElementById('formNote').style.color='var(--clay)';
+    return;
+  }
+  const text=[`Hello Vaisshanvi, I'd like to request a callback about an interior project.`,'',`Name: ${v('fName')}`,`Phone: ${v('fPhone')}`,v('fCity')?`City: ${v('fCity')}`:''].filter(Boolean).join('\n');
   window.open(waLink(text),'_blank','noopener');
 });
 </script>
